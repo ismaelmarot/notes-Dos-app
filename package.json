@@ -1,0 +1,46 @@
+{
+  "name": "notes-dos-app",
+  "version": "1.0.0",
+  "description": "Notas básicas con React, Electron y SQLite",
+  "main": "electron.js",
+  "author": "Ismael Marot",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron electron.js",
+    "build:frontend": "cd frontend && npm install && npm run build",
+    "build:backend": "cd backend && npm install && npx tsc",
+    "dist": "npm run build:frontend && npm run build:backend && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.ismaelmarot.notesdosapp",
+    "productName": "Notes Dos App",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron.js",
+      "frontend/build/**/*",
+      "backend/dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/db.sqlite",
+        "to": "db.sqlite"
+      }
+    ],
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    }
+  }
+}

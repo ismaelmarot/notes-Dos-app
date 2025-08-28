@@ -1,0 +1,18 @@
+# Dependencias de Node
+node_modules/
+
+# Builds de frontend y Electron
+frontend/build/
+release/
+
+# Archivos temporales de sistema
+.DS_Store
+
+# Archivos de logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Salida de TypeScript
+backend/dist/
